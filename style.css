@@ -1,0 +1,21 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    background-color: #000;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#ui-container {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: #00ffcc;
+    z-index: 10;
+    pointer-events: none;
+    text-shadow: 0 0 10px #00ffcc;
+}
+
+canvas {
+    display: block;
+    filter: drop-shadow(0 0 5px rgba(0, 255, 204, 0.5));
+}

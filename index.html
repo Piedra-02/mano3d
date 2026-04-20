@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Hand Design Studio 3D</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    
+    <style>
+        body { margin: 0; overflow: hidden; background: #000; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        #webcam { display: none; }
+        #modo-texto { position: absolute; top: 20px; left: 50%; transform: translateX(-50%); color: #00ffcc; font-size: 18px; z-index: 100; font-weight: bold; text-shadow: 0 0 10px rgba(0,255,204,0.5); }
+        
+        .sidebar { position: absolute; top: 0; height: 100%; width: 90px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 15px; z-index: 200; background: rgba(0,0,0,0.6); backdrop-filter: blur(8px); }
+        .left { left: 0; border-right: 1px solid rgba(0,255,204,0.2); }
+        .right { right: 0; border-left: 1px solid rgba(0,255,204,0.2); }
+        
+        .btn { width: 60px; height: 60px; border-radius: 12px; cursor: pointer; border: 2px solid transparent; transition: 0.2s; display: flex; align-items: center; justify-content: center; color: white; font-size: 9px; font-weight: bold; text-align: center; }
+        .btn:hover { transform: scale(1.05); background: rgba(255,255,255,0.1); }
+        .active { border-color: #00ffcc; box-shadow: 0 0 20px rgba(0,255,204,0.4); background: rgba(0,255,204,0.1); }
+        
+        .red { background: #ff4444; } .blue { background: #4444ff; }
+        .yellow { background: #ffff44; color: #000; } .green { background: #44ff44; color: #000; }
+        
+        .size-control { margin-top: 20px; color: #00ffcc; font-size: 9px; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+        input[type=range] { width: 70px; accent-color: #00ffcc; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div id="modo-texto">MODO: DIBUJO | FORMA: TRAZO</div>
+    <video id="webcam"></video>
+
+    <div class="sidebar left">
+        <div class="btn red" onclick="uiCambiarColor('#ff4444', this)">ROJO</div>
+        <div class="btn blue" onclick="uiCambiarColor('#4444ff', this)">AZUL</div>
+        <div class="btn yellow" onclick="uiCambiarColor('#ffff44', this)">AMA</div>
+        <div class="btn green active" onclick="uiCambiarColor('#44ff44', this)">VERDE</div>
+    </div>
+
+    <div class="sidebar right">
+        <div class="btn active" onclick="uiCambiarForma('trazo', this)">TRAZO</div>
+        <div class="btn" onclick="uiCambiarForma('cuadrado', this)">CUAD</div>
+        <div class="btn" onclick="uiCambiarForma('circulo', this)">CIRC</div>
+        <div class="btn" onclick="uiCambiarForma('cubo', this)">CUBO</div>
+        <div class="btn" onclick="uiCambiarForma('esfera', this)">ESFE</div>
+        
+        <div class="size-control">
+            <span>TAMAÑO</span>
+            <input type="range" min="10" max="250" value="60" oninput="uiCambiarTamano(this.value)">
+        </div>
+    </div>
+
+    <script src="sketch.js"></script>
+</body>
+</html>
